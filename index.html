@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laagallery Kebaya - Sewa Kebaya Modern & Tradisional</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #8B4B6B;
+            --secondary-color: #C4A484;
+            --accent-color: #F4E6D9;
+            --text-dark: #2C2C2C;
+            --text-light: #666;
+            --white: #FFFFFF;
+            --gradient: linear-gradient(135deg, #8B4B6B 0%, #C4A484 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color) !important;
+            text-decoration: none;
+        }
+
+        .navbar-nav .nav-link {
+            font-weight: 500;
+            color: var(--text-dark) !important;
+            margin: 0 1rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: var(--primary-color) !important;
+        }
+
+        .navbar-nav .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background: var(--gradient);
+            transition: width 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(139, 75, 107, 0.3), rgba(196, 164, 132, 0.3)), 
+                        url(butik.jpg);
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            border: none;
+            padding: 1rem 2rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(139, 75, 107, 0.3);
+        }
+
+        /* Section Styling */
+        .section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 3px;
+            background: var(--gradient);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Services Cards */
+        .service-card {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(139, 75, 107, 0.2);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            color: white;
+            font-size: 2rem;
+        }
+
+        /* Gallery */
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(139, 75, 107, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay-content {
+            text-align: center;
+            color: white;
+        }
+
+        /* Process Steps */
+        .process-step {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .process-number {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        /* About Section */
+        .about-section {
+            background: var(--accent-color);
+        }
+
+        .about-image {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .contact-info {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-form {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 3rem;
+            color: var(--text-dark);
+        }
+
+        .form-control {
+            border-radius: 10px;
+            border: 2px solid #e0e0e0;
+            padding: 12px 15px;
+            margin-bottom: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(139, 75, 107, 0.25);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .navbar-brand {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease;
+        }
+
+        /* WhatsApp Button */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            text-decoration: none;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="#home">Laagallery Kebaya</a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#koleksi">Koleksi</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#cara-sewa">Cara Sewa</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#tentang">Tentang</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#kontak">Kontak</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content fade-in-up">
+            <h1>Laagallery Kebaya</h1>
+            <p>Sewa Kebaya Modern & Tradisional untuk Momen Istimewa Anda</p>
+            <a href="#koleksi" class="btn btn-primary btn-lg">
+                <i class="fas fa-eye"></i> Lihat Koleksi
+            </a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title fade-in-up">Layanan Kami</h2>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4 fade-in-up">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-tshirt"></i>
+                        </div>
+                        <h4>Sewa Kebaya</h4>
+                        <p>Koleksi kebaya modern dan tradisional dengan berbagai model dan ukuran untuk acara formal dan semi formal.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4 fade-in-up">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-scissors"></i>
+                        </div>
+                        <h4>Fitting & Penyesuaian</h4>
+                        <p>Layanan fitting dan penyesuaian ukuran untuk memastikan kebaya pas dan nyaman digunakan.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4 fade-in-up">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-sparkles"></i>
+                        </div>
+                        <h4>Konsultasi Style</h4>
+                        <p>Konsultasi pemilihan kebaya yang sesuai dengan acara, warna kulit, dan preferensi personal Anda.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="koleksi" class="section" style="background: var(--accent-color);">
+        <div class="container">
+            <h2 class="section-title fade-in-up">Koleksi Kebaya</h2>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 fade-in-up">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1583292650898-7d22cd27ca6f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Kebaya Modern Brokat">
+                        <div class="gallery-overlay">
+                            <div class="gallery-overlay-content">
+                                <h5>Kebaya Modern Brokat</h5>
+                                <p>Elegan untuk acara formal</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 fade-in-up">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1594736797933-d0301ba1fe65?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Kebaya Tradisional Songket">
+                        <div class="gallery-overlay">
+                            <div class="gallery-overlay-content">
+                                <h5>Kebaya Tradisional Songket</h5>
+                                <p>Klasik untuk pernikahan</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 fade-in-up">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Kebaya Encim">
+                        <div class="gallery-overlay">
+                            <div class="gallery-overlay-content">
+                                <h5>Kebaya Encim</h5>
+                                <p>Vintage dengan sentuhan modern</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 fade-in-up">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1583292650791-20bfb9a8ac94?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Kebaya Wisuda">
+                        <div class="gallery-overlay">
+                            <div class="gallery-overlay-content">
+                                <h5>Kebaya Wisuda</h5>
+                                <p>Spesial untuk hari kelulusan</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+				<div class="col-lg-4 col-md-6 fade-in-up">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1594736797945-2d4b9e3d7d64?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Kebaya Kutubaru">
+                        <div class="gallery-overlay">
+                            <div class="gallery-overlay-content">
+                                <h5>Kebaya Kutubaru</h5>
+                                <p>Tradisional Jawa yang anggun</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 fade-in-up">
+                    <div class="gallery-item">
+                        <img src="kebaya1" alt="Kebaya Pesta">
+                        <div class="gallery-overlay">
+                            <div class="gallery-overlay-content">
+                                <h5>Kebaya Pesta</h5>
+                                <p>Glamour untuk acara malam</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Rent Section -->
+    <section id="cara-sewa" class="section">
+        <div class="container">
+            <h2 class="section-title fade-in-up">Cara Sewa Kebaya</h2>
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4 fade-in-up">
+                    <div class="process-step">
+                        <div class="process-number">1</div>
+                        <h5>Pilih Kebaya</h5>
+                        <p>Browse koleksi kami dan pilih kebaya yang sesuai dengan selera dan acara Anda</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 fade-in-up">
+                    <div class="process-step">
+                        <div class="process-number">2</div>
+                        <h5>Booking & Konsultasi</h5>
+                        <p>Hubungi kami untuk booking dan konsultasi ukuran serta jadwal pengambilan</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 fade-in-up">
+                    <div class="process-step">
+                        <div class="process-number">3</div>
+                        <h5>Fitting & Ambil</h5>
+                        <p>Datang ke tempat kami untuk fitting dan mengambil kebaya sesuai jadwal</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 fade-in-up">
+                    <div class="process-step">
+                        <div class="process-number">4</div>
+                        <h5>Gunakan & Kembalikan</h5>
+                        <p>Gunakan kebaya untuk acara Anda dan kembalikan dalam kondisi bersih</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="tentang" class="section about-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 fade-in-up">
+                    <div class="about-image">
+                        <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Butik Kebaya" class="img-fluid">
+                    </div>
+                </div>
+                <div class="col-lg-6 fade-in-up">
+                    <h2 class="section-title text-start">Tentang Laagallery Kebaya</h2>
+                    <p class="lead">Laagallery Kebaya adalah pilihan utama untuk sewa kebaya berkualitas tinggi dengan pelayanan terbaik di kota.</p>
+                    <p>Kami menyediakan berbagai macam kebaya mulai dari tradisional hingga modern dengan kualitas premium. Dengan pengalaman lebih dari 5 tahun, kami memahami kebutuhan Anda untuk tampil memukau di setiap acara special.</p>
+                    
+                    <div class="row mt-4">
+                        <div class="col-6">
+                            <div class="text-center">
+                                <h3 class="text-primary">500+</h3>
+                                <p>Koleksi Kebaya</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="text-center">
+                                <h3 class="text-primary">1000+</h3>
+                                <p>Customer Puas</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="kontak" class="section contact-section">
+        <div class="container">
+            <h2 class="section-title text-white fade-in-up">Hubungi Kami</h2>
+            <div class="row">
+                <div class="col-lg-4 fade-in-up">
+                    <div class="contact-info">
+                        <h5><i class="fas fa-map-marker-alt"></i> Alamat</h5>
+                        <p>Jl. Raya Kebaya No. 123<br>Jakarta Selatan, 12345</p>
+                    </div>
+                    <div class="contact-info">
+                        <h5><i class="fas fa-phone"></i> Telepon</h5>
+                        <p>+62 812-3456-7890<br>+62 21-1234-5678</p>
+                    </div>
+                    <div class="contact-info">
+                        <h5><i class="fas fa-envelope"></i> Email</h5>
+                        <p>info@laagallerykebaya.com<br>sewa@laagallerykebaya.com</p>
+                    </div>
+                    <div class="contact-info">
+                        <h5><i class="fas fa-clock"></i> Jam Buka</h5>
+                        <p>Senin - Sabtu: 09:00 - 20:00<br>Minggu: 10:00 - 18:00</p>
+                    </div>
+                </div>
+                <div class="col-lg-8 fade-in-up">
+                    <div class="contact-form">
+                        <h4>Kirim Pesan</h4>
+                        <form>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <input type="text" class="form-control" placeholder="Nama Lengkap" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="email" class="form-control" placeholder="Email" required>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <input type="tel" class="form-control" placeholder="No. Telepon" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="date" class="form-control" placeholder="Tanggal Acara" required>
+                                </div>
+                            </div>
+                            <textarea class="form-control" rows="5" placeholder="Pesan atau pertanyaan Anda..." required></textarea>
+                            <button type="submit" class="btn btn-primary w-100 mt-3">
+                                <i class="fas fa-paper-plane"></i> Kirim Pesan
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="footer-brand">Laagallery Kebaya</div>
+                    <p>Menyewakan kebaya berkualitas tinggi untuk momen istimewa Anda dengan pelayanan terbaik dan harga terjangkau.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6>Menu</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#home" class="text-light text-decoration-none">Beranda</a></li>
+                        <li><a href="#koleksi" class="text-light text-decoration-none">Koleksi</a></li>
+                        <li><a href="#cara-sewa" class="text-light text-decoration-none">Cara Sewa</a></li>
+                        <li><a href="#tentang" class="text-light text-decoration-none">Tentang</a></li>
+                        <li><a href="#kontak" class="text-light text-decoration-none">Kontak</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h6>Jenis Kebaya</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-light text-decoration-none">Kebaya Modern</a></li>
+						<li><a href="#" class="text-light text-decoration-none">Kebaya Tradisional</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Kebaya Wisuda</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Kebaya Pesta</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Kebaya Encim</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h6>Kontak</h6>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-phone"></i> +62 812-3456-7890</li>
+                        <li><i class="fas fa-envelope"></i> info@laagallerykebaya.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Jakarta Selatan</li>
+                        <li><i class="fas fa-clock"></i> Senin-Sabtu 09:00-20:00</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p>&copy; 2024 Laagallery Kebaya. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p>Designed with <i class="fas fa-heart text-danger"></i> for Indonesian Culture</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/6281234567890?text=Halo,%20saya%20tertarik%20dengan%20layanan%20sewa%20kebaya%20di%20Laagallery%20Kebaya" class="whatsapp-btn" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="btn btn-primary" style="position: fixed; bottom: 90px; right: 20px; display: none; border-radius: 50%; width: 50px; height: 50px; z-index: 1000;">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Modal for Gallery Images -->
+    <div class="modal fade" id="imageModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="imageModalLabel">Detail Kebaya</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img id="modalImage" src="" alt="" class="img-fluid w-100 mb-3">
+                    <h6 id="modalTitle"></h6>
+                    <p id="modalDescription"></p>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <strong>Harga Sewa:</strong> <span class="text-primary">Rp 150.000 - 500.000</span>
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Tersedia Ukuran:</strong> S, M, L, XL
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                    <a href="https://wa.me/6281234567890?text=Halo,%20saya%20tertarik%20dengan%20kebaya%20ini" class="btn btn-primary" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Sewa Sekarang
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Price List Modal -->
+    <div class="modal fade" id="priceModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Daftar Harga Sewa Kebaya</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Jenis Kebaya</th>
+                                    <th>Harga Sewa (2 Hari)</th>
+                                    <th>Harga Sewa (3-7 Hari)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Kebaya Modern</td>
+                                    <td>Rp 150.000</td>
+                                    <td>Rp 200.000</td>
+                                </tr>
+                                <tr>
+                                    <td>Kebaya Tradisional</td>
+                                    <td>Rp 200.000</td>
+                                    <td>Rp 250.000</td>
+                                </tr>
+                                <tr>
+                                    <td>Kebaya Brokat Premium</td>
+                                    <td>Rp 300.000</td>
+                                    <td>Rp 400.000</td>
+                                </tr>
+                                <tr>
+                                    <td>Kebaya Songket</td>
+                                    <td>Rp 350.000</td>
+                                    <td>Rp 450.000</td>
+                                </tr>
+                                <tr>
+                                    <td>Kebaya Pesta Mewah</td>
+                                    <td>Rp 400.000</td>
+                                    <td>Rp 500.000</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle"></i> 
+                        <strong>Catatan:</strong> Harga sudah termasuk aksesoris lengkap (selendang, bros, dan sanggul). 
+                        Deposit keamanan Rp 100.000 akan dikembalikan setelah kebaya dikembalikan dalam kondisi baik.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar background change on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+                navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.15)';
+            } else {
+                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+                navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
+            }
+        });
+
+        // Back to top button
+        const backToTopButton = document.getElementById('backToTop');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 500) {
+                backToTopButton.style.display = 'block';
+            } else {
+                backToTopButton.style.display = 'none';
+            }
+        });
+
+        backToTopButton.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Gallery modal functionality
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        const imageModal = new bootstrap.Modal(document.getElementById('imageModal'));
+        
+        galleryItems.forEach(item => {
+            item.addEventListener('click', function() {
+                const img = this.querySelector('img');
+                const title = this.querySelector('.gallery-overlay-content h5').textContent;
+                const description = this.querySelector('.gallery-overlay-content p').textContent;
+                
+                document.getElementById('modalImage').src = img.src;
+                document.getElementById('modalTitle').textContent = title;
+                document.getElementById('modalDescription').textContent = description;
+                document.getElementById('imageModalLabel').textContent = title;
+                
+                imageModal.show();
+            });
+        });
+
+        // Contact form submission
+        const contactForm = document.querySelector('.contact-form form');
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(this);
+            const name = this.querySelector('input[placeholder="Nama Lengkap"]').value;
+            const email = this.querySelector('input[placeholder="Email"]').value;
+            const phone = this.querySelector('input[placeholder="No. Telepon"]').value;
+            const date = this.querySelector('input[type="date"]').value;
+            const message = this.querySelector('textarea').value;
+            
+            // Create WhatsApp message
+            const whatsappMessage = `Halo Laagallery Kebaya,\n\nSaya ingin menanyakan tentang sewa kebaya:\n\nNama: ${name}\nEmail: ${email}\nTelepon: ${phone}\nTanggal Acara: ${date}\nPesan: ${message}`;
+            
+            const whatsappUrl = `https://wa.me/6281234567890?text=${encodeURIComponent(whatsappMessage)}`;
+            window.open(whatsappUrl, '_blank');
+            
+            // Show success message
+            alert('Terima kasih! Anda akan diarahkan ke WhatsApp untuk melanjutkan konsultasi.');
+            this.reset();
+        });
+
+        // Animation on scroll
+        function animateOnScroll() {
+            const animateElements = document.querySelectorAll('.fade-in-up');
+            
+            animateElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                } else {
+                    element.style.opacity = '0';
+                    element.style.transform = 'translateY(30px)';
+                }
+            });
+        }
+
+        // Initialize animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set initial state for animated elements
+            const animateElements = document.querySelectorAll('.fade-in-up');
+            animateElements.forEach(element => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(30px)';
+                element.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            });
+            
+            // Run animation on load
+            animateOnScroll();
+        });
+
+        window.addEventListener('scroll', animateOnScroll);
+
+        // Auto-hide navbar on mobile after click
+        const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+        const navbarToggler = document.querySelector('.navbar-toggler');
+        const navbarCollapse = document.querySelector('.navbar-collapse');
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth < 992) {
+                    navbarCollapse.classList.remove('show');
+                }
+            });
+        });
+
+        // Loading screen effect
+        window.addEventListener('load', function() {
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                document.body.style.transition = 'opacity 0.5s ease';
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+
+        // Price list button (you can add this button to the hero section if needed)
+        function showPriceModal() {
+            const priceModal = new bootstrap.Modal(document.getElementById('priceModal'));
+            priceModal.show();
+        }
+
+        // Add floating price button
+        function addPriceButton() {
+            const heroContent = document.querySelector('.hero-content');
+            if (heroContent) {
+                heroContent.innerHTML += `
+                    <a href="#" class="btn btn-outline-light btn-lg ms-3" onclick="showPriceModal()">
+                        <i class="fas fa-tags"></i> Lihat Harga
+                    </a>
+                `;
+            }
+        }
+
+        // Initialize price button when DOM is loaded
+        document.addEventListener('DOMContentLoaded', addPriceButton);
+
+        // Testimonials slider (if you want to add testimonials section)
+        const testimonials = [
+            {
+                name: "Sarah Putri",
+                text: "Kebaya di Laagallery sangat cantik dan berkualitas. Pelayanannya juga ramah dan profesional!",
+                rating: 5
+            },
+            {
+                name: "Maya Sari",
+                text: "Sewa kebaya di sini untuk wisuda. Hasilnya sangat memuaskan dan harganya terjangkau.",
+                rating: 5
+            },
+            {
+                name: "Rina Wati",
+                text: "Koleksinya lengkap dan modern. Fitting-nya pas dan nyaman dipakai seharian.",
+                rating: 5
+            }
+        ];
+
+        // Add click effects for service cards
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(-10px) scale(1)';
+            });
+        });
+
+        // Parallax effect for hero section
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelector('.hero');
+            const speed = scrolled * 0.5;
+            
+            if (parallax) {
+                parallax.style.transform = `translateY(${speed}px)`;
+            }
+        });
+
+        // Image lazy loading
+        const images = document.querySelectorAll('img');
+        const imageObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const img = entry.target;
+                    img.style.opacity = '0';
+                    img.style.transition = 'opacity 0.3s ease';
+                    
+                    img.onload = function() {
+                        this.style.opacity = '1';
+                    };
+                    
+                    observer.unobserve(img);
+                }
+            });
+        });
+
+        images.forEach(img => {
+            imageObserver.observe(img);
+        });
+
+        // Mobile menu enhancement
+        function enhanceMobileMenu() {
+            const navbarToggler = document.querySelector('.navbar-toggler');
+            const navbarCollapse = document.querySelector('.navbar-collapse');
+            
+            if (navbarToggler && navbarCollapse) {
+                navbarToggler.addEventListener('click', function() {
+                    setTimeout(() => {
+                        if (navbarCollapse.classList.contains('show')) {
+                            document.body.style.overflow = 'hidden';
+                        } else {
+                            document.body.style.overflow = 'auto';
+                        }
+                    }, 300);
+                });
+            }
+        }
+
+        // Initialize mobile menu enhancements
+        document.addEventListener('DOMContentLoaded', enhanceMobileMenu);
+
+        // Console welcome message
+        console.log(`
+        🌸 Welcome to Laagallery Kebaya! 🌸
+        
+        Website Features:
+        ✨ Modern Responsive Design
+        🎭 Beautiful Kebaya Gallery
+        📱 Mobile-First Approach
+        💬 WhatsApp Integration
+        🎨 Smooth Animations
+        
+        Developed with ❤️ for Indonesian Culture
+        `);
+    </script>
+
+    <!-- Additional CSS for enhanced interactions -->
+    <style>
+        /* Enhanced button hover effects */
+        .btn {
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        /* Enhanced gallery hover effects */
+        .gallery-item {
+            transform: scale(1);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 35px rgba(139, 75, 107, 0.3);
+        }
+
+        /* Responsive enhancements */
+        @media (max-width: 576px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-content p {
+                font-size: 1rem;
+            }
+            
+            .section-title {
+                font-size: 1.75rem;
+            }
+            
+            .service-card {
+                padding: 2rem 1rem;
+            }
+            
+            .contact-form {
+                padding: 2rem 1.5rem;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            .navbar, .whatsapp-btn, #backToTop, .modal {
+                display: none !important;
+            }
+            
+            .hero {
+                height: auto;
+                padding: 2rem 0;
+            }
+            
+            body {
+                font-size: 12pt;
+                line-height: 1.4;
+            }
+        }
+
+        /* High contrast mode support */
+        @media (prefers-contrast: high) {
+            .btn-primary {
+                background: #000;
+                border-color: #000;
+            }
+            
+            .navbar {
+                background: rgba(255, 255, 255, 1) !important;
+                border-bottom: 2px solid #000;
+            }
+        }
+
+        /* Reduced motion support */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</body>
+</html>
